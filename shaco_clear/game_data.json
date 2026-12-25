@@ -1,0 +1,551 @@
+{
+  "schema": 1,
+  "patch": "16.24",
+  "patch_notes_name": "26.24",
+  "build": "16.24.8469498+branch.releases-16-24.content.release",
+  "date_read": "2026-12-24",
+  "about": "Every number the simulator uses, and a few that only support a choice: their note says which one. An entry has a value, a unit, and its own sources or those of its group. An entry with a path was read from that place in the game file, and \"python shaco_clear_optimizer.py --patch-check\" reads it again. An entry marked as an assumption is our choice, not a fact. A source that no entry names says what it is for.",
+  "sources": {
+    "version": {"title": "Game version of the files", "url": "https://raw.communitydragon.org/latest/content-metadata.json", "kind": "game file", "for": "the build that the patch check compares"},
+    "shaco": {"title": "Shaco's game file", "url": "https://raw.communitydragon.org/latest/game/data/characters/shaco/shaco.bin.json", "kind": "game file"},
+    "companions": {"title": "Jungle companion game file", "url": "https://raw.communitydragon.org/latest/game/data/characters/sru_jungle_companions/sru_jungle_companions.bin.json", "kind": "game file"},
+    "shared": {"title": "Shared spells (Smite, companion damage, kill healing)", "url": "https://raw.communitydragon.org/latest/game/shared.cdtb.bin.json", "kind": "game file"},
+    "perks": {"title": "Runes and shards", "url": "https://raw.communitydragon.org/latest/game/perks.cdtb.bin.json", "kind": "game file"},
+    "items": {"title": "Items", "url": "https://raw.communitydragon.org/latest/game/items.cdtb.bin.json", "kind": "game file"},
+    "map11": {"title": "Summoner's Rift rules (experience table)", "url": "https://raw.communitydragon.org/latest/game/data/maps/shipping/map11/map11.bin.json", "kind": "game file"},
+    "jungle_map": {"title": "Summoner's Rift layout (camp markers, spawn points, monster records)", "url": "https://raw.communitydragon.org/latest/game/data/maps/mapgeometry/map11/base_srx.materials.bin.json", "kind": "game file"},
+    "minimap": {"title": "The game's minimap picture, used only to measure walls", "url": "https://raw.communitydragon.org/latest/game/assets/maps/info/map11/2dlevelminimap_base_baron1.png", "kind": "game file", "sha256": "2c31d30589ab04a50b3edb9ab85f69c7f22b3ef2d34c7d6e70fb7cc649b6f722"},
+    "sru_blue": {"title": "Blue Sentinel game file", "url": "https://raw.communitydragon.org/latest/game/data/characters/sru_blue/sru_blue.bin.json", "kind": "game file"},
+    "sru_red": {"title": "Red Brambleback game file", "url": "https://raw.communitydragon.org/latest/game/data/characters/sru_red/sru_red.bin.json", "kind": "game file"},
+    "sru_gromp": {"title": "Gromp game file", "url": "https://raw.communitydragon.org/latest/game/data/characters/sru_gromp/sru_gromp.bin.json", "kind": "game file"},
+    "sru_krug": {"title": "Ancient Krug game file", "url": "https://raw.communitydragon.org/latest/game/data/characters/sru_krug/sru_krug.bin.json", "kind": "game file"},
+    "sru_krugmini": {"title": "Krug game file", "url": "https://raw.communitydragon.org/latest/game/data/characters/sru_krugmini/sru_krugmini.bin.json", "kind": "game file"},
+    "sru_krugminimini": {"title": "Mini Krug game file", "url": "https://raw.communitydragon.org/latest/game/data/characters/sru_krugminimini/sru_krugminimini.bin.json", "kind": "game file"},
+    "sru_murkwolf": {"title": "Greater Murk Wolf game file", "url": "https://raw.communitydragon.org/latest/game/data/characters/sru_murkwolf/sru_murkwolf.bin.json", "kind": "game file"},
+    "sru_murkwolfmini": {"title": "Murk Wolf game file", "url": "https://raw.communitydragon.org/latest/game/data/characters/sru_murkwolfmini/sru_murkwolfmini.bin.json", "kind": "game file"},
+    "sru_razorbeak": {"title": "Crimson Raptor game file", "url": "https://raw.communitydragon.org/latest/game/data/characters/sru_razorbeak/sru_razorbeak.bin.json", "kind": "game file"},
+    "sru_razorbeakmini": {"title": "Raptor game file", "url": "https://raw.communitydragon.org/latest/game/data/characters/sru_razorbeakmini/sru_razorbeakmini.bin.json", "kind": "game file"},
+    "wiki_shaco": {"title": "League of Legends Wiki: Shaco", "url": "https://wiki.leagueoflegends.com/en-us/Shaco", "kind": "wiki", "revision": 4102746},
+    "wiki_monster": {"title": "League of Legends Wiki: Monster", "url": "https://wiki.leagueoflegends.com/en-us/Monster", "kind": "wiki", "revision": 4094438},
+    "wiki_smite": {"title": "League of Legends Wiki: Smite", "url": "https://wiki.leagueoflegends.com/en-us/Smite", "kind": "wiki", "revision": 4053300},
+    "wiki_companion": {"title": "League of Legends Wiki: Gustwalker Hatchling", "url": "https://wiki.leagueoflegends.com/en-us/Gustwalker_Hatchling", "kind": "wiki", "revision": 4051354},
+    "wiki_homeguard": {"title": "League of Legends Wiki: Homeguard", "url": "https://wiki.leagueoflegends.com/en-us/Homeguard", "kind": "wiki", "revision": 4011966},
+    "wiki_blue_crest": {"title": "League of Legends Wiki: Crest of Insight", "url": "https://wiki.leagueoflegends.com/en-us/Crest_of_Insight", "kind": "wiki", "revision": 4042898},
+    "wiki_red_crest": {"title": "League of Legends Wiki: Crest of Cinders", "url": "https://wiki.leagueoflegends.com/en-us/Crest_of_Cinders", "kind": "wiki", "revision": 4049930},
+    "wiki_speed": {"title": "League of Legends Wiki: Movement speed", "url": "https://wiki.leagueoflegends.com/en-us/Movement_speed", "kind": "wiki", "revision": 4099412},
+    "wiki_armor": {"title": "League of Legends Wiki: Armor", "url": "https://wiki.leagueoflegends.com/en-us/Armor", "kind": "wiki", "revision": 4099602, "for": "the formula for physical damage: 100 / (100 + armor)"},
+    "wiki_resist": {"title": "League of Legends Wiki: Magic resistance", "url": "https://wiki.leagueoflegends.com/en-us/Magic_resistance", "kind": "wiki", "revision": 4101374, "for": "the formula for magic damage: 100 / (100 + magic resistance)"},
+    "wiki_stats": {"title": "League of Legends Wiki: Champion statistic", "url": "https://wiki.leagueoflegends.com/en-us/Champion_statistic", "kind": "wiki", "revision": 4101452},
+    "wiki_haste": {"title": "League of Legends Wiki: Haste", "url": "https://wiki.leagueoflegends.com/en-us/Ability_haste", "kind": "wiki", "revision": 4070414, "for": "the formula for cooldowns: 100 / (100 + ability haste)"},
+    "wiki_adaptive": {"title": "League of Legends Wiki: Adaptive force", "url": "https://wiki.leagueoflegends.com/en-us/Adaptive_force", "kind": "wiki", "revision": 4063874},
+    "wiki_xp": {"title": "League of Legends Wiki: Experience", "url": "https://wiki.leagueoflegends.com/en-us/Experience_(champion)", "kind": "wiki", "revision": 4053165},
+    "wiki_mana": {"title": "League of Legends Wiki: Mana regeneration", "url": "https://wiki.leagueoflegends.com/en-us/Mana_regeneration", "kind": "wiki", "revision": 4098272},
+    "wiki_gold": {"title": "League of Legends Wiki: Gold", "url": "https://wiki.leagueoflegends.com/en-us/Gold", "kind": "wiki", "revision": 4039269},
+    "wiki_v2601": {"title": "League of Legends Wiki: Patch V26.01", "url": "https://wiki.leagueoflegends.com/en-us/V26.01", "kind": "wiki", "revision": 4101974},
+    "wiki_blue": {"title": "League of Legends Wiki: Blue Sentinel", "url": "https://wiki.leagueoflegends.com/en-us/Blue_Sentinel", "kind": "wiki", "revision": 4002539},
+    "wiki_red": {"title": "League of Legends Wiki: Red Brambleback", "url": "https://wiki.leagueoflegends.com/en-us/Red_Brambleback", "kind": "wiki", "revision": 4002538},
+    "wiki_gromp": {"title": "League of Legends Wiki: Gromp", "url": "https://wiki.leagueoflegends.com/en-us/Gromp", "kind": "wiki", "revision": 4069561},
+    "wiki_krugs": {"title": "League of Legends Wiki: Ancient Krug, Krug and Mini Krug", "url": "https://wiki.leagueoflegends.com/en-us/Krug", "kind": "wiki", "revision": 4045076},
+    "wiki_wolves": {"title": "League of Legends Wiki: Greater Murk Wolf and Murk Wolf", "url": "https://wiki.leagueoflegends.com/en-us/Murk_Wolf", "kind": "wiki", "revision": 4002532},
+    "wiki_raptors": {"title": "League of Legends Wiki: Crimson Raptor and Raptor", "url": "https://wiki.leagueoflegends.com/en-us/Raptor", "kind": "wiki", "revision": 4002531},
+    "ddragon_shaco": {"title": "Data Dragon: Shaco", "url": "https://ddragon.leagueoflegends.com/cdn/16.24.1/data/en_US/champion/Shaco.json", "kind": "game file"},
+    "guide_skillcapped": {"title": "Skill-Capped: Shaco jungle guide, patch 26.24", "url": "https://www.skill-capped.com/lol/guides/builds/shaco/jungle", "kind": "guide"}
+  },
+  "groups": {
+    "shaco": {
+      "title": "Shaco's base numbers",
+      "sources": ["shaco", "wiki_shaco"],
+      "items": {
+        "health": {"value": 630, "unit": "health", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "baseHPModifiable", "baseValue"]},
+        "health_per_level": {"value": 99, "unit": "health", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "hpPerLevelModifiable", "baseValue"]},
+        "health_regen": {"value": 1.7, "unit": "health per second", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "baseStaticHPRegenModifiable", "baseValue"]},
+        "health_regen_per_level": {"value": 0.11, "unit": "health per second", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "hpRegenPerLevelModifiable", "baseValue"]},
+        "mana": {"value": 297, "unit": "mana", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "primaryAbilityResource", "{726ee5cd}", "baseValue"]},
+        "mana_per_level": {"value": 40, "unit": "mana", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "primaryAbilityResource", "{6216bf7b}", "baseValue"]},
+        "mana_regen": {"value": 1.2, "unit": "mana per second", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "primaryAbilityResource", "{c4ab3550}", "baseValue"]},
+        "mana_regen_per_level": {"value": 0.07, "unit": "mana per second", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "primaryAbilityResource", "{3a509002}", "baseValue"]},
+        "attack_damage": {"value": 63, "unit": "attack damage", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "baseDamageModifiable", "baseValue"]},
+        "attack_damage_per_level": {"value": 3, "unit": "attack damage", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "damagePerLevelModifiable", "baseValue"], "disagreement": {"other": 0, "source": "ddragon_shaco", "why": "Data Dragon shows no growth. Shaco's game file and the wiki both say 3 per level, so we use 3."}, "title": "Attack damage Shaco gains per level"},
+        "armor": {"value": 30, "unit": "armor", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "baseArmorModifiable", "baseValue"]},
+        "armor_per_level": {"value": 4, "unit": "armor", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "armorPerLevelModifiable", "baseValue"]},
+        "magic_resist": {"value": 32, "unit": "magic resistance", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "baseMR", "baseValue"]},
+        "magic_resist_per_level": {"value": 2.05, "unit": "magic resistance", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "mrPerLevel", "baseValue"]},
+        "move_speed": {"value": 345, "unit": "units per second", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "baseMoveSpeedModifiable", "baseValue"]},
+        "attack_range": {"value": 125, "unit": "units", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "attackRangeModifiable", "baseValue"]},
+        "attack_speed": {"value": 0.694, "unit": "attacks per second", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "attackSpeedModifiable", "baseValue"]},
+        "attack_speed_per_level": {"value": 3, "unit": "percent", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "attackSpeedPerLevelModifiable", "baseValue"]},
+        "attack_windup": {"value": 0.221504, "unit": "share of the attack", "path": ["shaco", "Characters/Shaco/CharacterRecords/Root", "basicAttack", "mAttackDelayCastOffsetPercent"], "add": 0.3, "note": "The file stores the distance from the default of 30%. The wiki gives 22.15%."},
+        "body_radius": {"value": 65, "unit": "units", "sources": ["wiki_shaco"]}
+      }
+    },
+    "growth": {
+      "title": "How a statistic grows with level",
+      "sources": ["wiki_stats"],
+      "note": "gain = per level x (level - 1) x (first + second x (level - 1))",
+      "items": {
+        "first": {"value": 0.7025, "unit": "factor"},
+        "second": {"value": 0.0175, "unit": "factor"}
+      }
+    },
+    "experience": {
+      "title": "Experience",
+      "sources": ["map11", "wiki_xp"],
+      "items": {
+        "for_level": {"value": [280, 660, 1140, 1720], "unit": "total experience for levels 2, 3, 4 and 5", "path": ["map11", "{c6f6a84c}", "mExperienceRequiredPerLevel"], "pick": [0, 1, 2, 3]}
+      }
+    },
+    "backstab": {
+      "title": "Backstab (passive)",
+      "sources": ["shaco", "wiki_shaco"],
+      "note": "Counts only when Shaco hits from behind.",
+      "items": {
+        "level_1": {"value": 20, "unit": "physical damage", "path": ["shaco", "Characters/Shaco/Spells/ShacoPassiveAbility/ShacoPassive", "mSpell", "mSpellCalculations", "BasicAttackDamage", "mFormulaParts", 0, "mStartValue"]},
+        "level_18": {"value": 35, "unit": "physical damage", "path": ["shaco", "Characters/Shaco/Spells/ShacoPassiveAbility/ShacoPassive", "mSpell", "mSpellCalculations", "BasicAttackDamage", "mFormulaParts", 0, "mEndValue"]},
+        "bonus_ad_ratio": {"value": 0.2, "unit": "share of bonus attack damage", "path": ["shaco", "Characters/Shaco/Spells/ShacoPassiveAbility/ShacoPassive", "mSpell", "DataValues", "name=AttackBonusADRatio", "values", 1]}
+      }
+    },
+    "box": {
+      "title": "Jack in the Box (W), ranks 1 and 2",
+      "sources": ["shaco", "wiki_shaco"],
+      "items": {
+        "area_damage": {"value": [10, 15], "unit": "magic damage per shot", "path": ["shaco", "Characters/Shaco/Spells/JackInTheBoxAbility/JackInTheBox", "mSpell", "DataValues", "name=AoEBaseDamage", "values"], "pick": [1, 2]},
+        "single_damage": {"value": [25, 40], "unit": "magic damage per shot", "path": ["shaco", "Characters/Shaco/Spells/JackInTheBoxAbility/JackInTheBox", "mSpell", "DataValues", "name=STBaseDamage", "values"], "pick": [1, 2]},
+        "monster_bonus": {"value": [20, 35], "unit": "extra magic damage per shot", "path": ["shaco", "Characters/Shaco/Spells/JackInTheBoxAbility/JackInTheBox", "mSpell", "DataValues", "name=MonsterBonusDamage", "values"], "pick": [1, 2]},
+        "area_ap_ratio": {"value": 0.1, "unit": "share of ability power", "path": ["shaco", "Characters/Shaco/Spells/JackInTheBoxAbility/JackInTheBox", "mSpell", "DataValues", "name=WAoEAPRatio", "values", 1]},
+        "single_ap_ratio": {"value": 0.15, "unit": "share of ability power", "path": ["shaco", "Characters/Shaco/Spells/JackInTheBoxAbility/JackInTheBox", "mSpell", "DataValues", "name=WSingleTargetAPRatio", "values", 1]},
+        "mana": {"value": [70, 65], "unit": "mana", "path": ["shaco", "Characters/Shaco/Spells/JackInTheBoxAbility/JackInTheBox", "mSpell", "mana"], "pick": [0, 1]},
+        "cooldown": {"value": 15, "unit": "s", "path": ["shaco", "Characters/Shaco/Spells/JackInTheBoxAbility/JackInTheBox", "mSpell", "cooldownTime", 1]},
+        "cast_time": {"value": 0.25, "unit": "s", "path": ["shaco", "Characters/Shaco/Spells/JackInTheBoxAbility/JackInTheBox", "mSpell", "spellCastTime"]},
+        "cast_range": {"value": 500, "unit": "units", "path": ["shaco", "Characters/Shaco/Spells/JackInTheBoxAbility/JackInTheBox", "mSpell", "castRange", 1]},
+        "arm_time": {"value": 2, "unit": "s", "path": ["shaco", "Characters/Shaco/Spells/JackInTheBoxAbility/JackInTheBox", "mSpell", "DataValues", "name=ArmTime", "values", 1]},
+        "lifetime": {"value": 40, "unit": "s", "path": ["shaco", "Characters/Shaco/Spells/JackInTheBoxAbility/JackInTheBox", "mSpell", "DataValues", "name=BoxDuration", "values", 1], "note": "Counted from the moment the box is placed."},
+        "lifetime_per_ap": {"value": 0.1, "unit": "s per ability power", "path": ["shaco", "Characters/Shaco/Spells/JackInTheBoxAbility/JackInTheBox", "mSpell", "mSpellCalculations", "TrapDuration", "mFormulaParts", 1, "mCoefficient"]},
+        "fear": {"value": 2, "unit": "s", "path": ["shaco", "Characters/Shaco/Spells/JackInTheBoxAbility/JackInTheBox", "mSpell", "DataValues", "name=MinionFearDuration", "values", 1], "disagreement": {"other": 2.2, "source": "wiki_shaco", "why": "The in-game tooltip prints the file's 2.0 s for monsters. The wiki says 2.2 s. We use the file."}, "title": "Fear of a box"},
+        "trigger_radius": {"value": 300, "unit": "units", "sources": ["wiki_shaco"], "note": "Not used by itself: every monster spawns within 264 units of its camp marker, so a box on the marker catches the whole camp."},
+        "shot_interval": {"value": 0.5, "unit": "s", "sources": ["wiki_shaco"]},
+        "active_time": {"value": 5.0, "unit": "s", "sources": ["wiki_shaco"], "note": "Not used by itself: with one shot every 0.5 s it gives the ten shots of a box."}
+      }
+    },
+    "shiv": {
+      "title": "Two-Shiv Poison (E), ranks 1 and 2",
+      "sources": ["shaco", "wiki_shaco"],
+      "items": {
+        "damage": {"value": [70, 95], "unit": "magic damage", "path": ["shaco", "Characters/Shaco/Spells/TwoShivPoisonAbility/TwoShivPoison", "mSpell", "DataValues", "name=BaseDamage", "values"], "pick": [1, 2]},
+        "bonus_ad_ratio": {"value": 0.8, "unit": "share of bonus attack damage", "path": ["shaco", "Characters/Shaco/Spells/TwoShivPoisonAbility/TwoShivPoison", "mSpell", "DataValues", "name=BonusADRatio", "values", 1]},
+        "ap_ratio": {"value": 0.6, "unit": "share of ability power", "path": ["shaco", "Characters/Shaco/Spells/TwoShivPoisonAbility/TwoShivPoison", "mSpell", "DataValues", "name=APRatio", "values", 1]},
+        "execute_below": {"value": 0.3, "unit": "share of maximum health", "path": ["shaco", "Characters/Shaco/Spells/TwoShivPoisonAbility/TwoShivPoison", "mSpell", "DataValues", "name=ExecuteHealthThreshold", "values", 1]},
+        "execute_factor": {"value": 1.5, "unit": "factor", "path": ["shaco", "Characters/Shaco/Spells/TwoShivPoisonAbility/TwoShivPoison", "mSpell", "DataValues", "name=ExecuteDamagePercent", "values", 1]},
+        "mana": {"value": 75, "unit": "mana", "path": ["shaco", "Characters/Shaco/Spells/TwoShivPoisonAbility/TwoShivPoison", "mSpell", "mana", 0]},
+        "cooldown": {"value": 8, "unit": "s", "path": ["shaco", "Characters/Shaco/Spells/TwoShivPoisonAbility/TwoShivPoison", "mSpell", "cooldownTime", 1]},
+        "cast_time": {"value": 0.25, "unit": "s", "path": ["shaco", "Characters/Shaco/Spells/TwoShivPoisonAbility/TwoShivPoison", "mSpell", "spellCastTime"]},
+        "missile_speed": {"value": 1500, "unit": "units per second", "path": ["shaco", "Characters/Shaco/Spells/TwoShivPoisonAbility/TwoShivPoison", "mSpell", "missileSpeed"]},
+        "behind_level_1": {"value": 15, "unit": "magic damage", "path": ["shaco", "Characters/Shaco/Spells/ShacoPassiveAbility/ShacoPassive", "mSpell", "mSpellCalculations", "ShivDamage", "mFormulaParts", 0, "mStartValue"]},
+        "behind_level_18": {"value": 30, "unit": "magic damage", "path": ["shaco", "Characters/Shaco/Spells/ShacoPassiveAbility/ShacoPassive", "mSpell", "mSpellCalculations", "ShivDamage", "mFormulaParts", 0, "mEndValue"]},
+        "behind_bonus_ad_ratio": {"value": 0.1, "unit": "share of bonus attack damage", "path": ["shaco", "Characters/Shaco/Spells/ShacoPassiveAbility/ShacoPassive", "mSpell", "mSpellCalculations", "ShivDamage", "mFormulaParts", 1, "mCoefficient"]},
+        "behind_ap_ratio": {"value": 0.1, "unit": "share of ability power", "path": ["shaco", "Characters/Shaco/Spells/ShacoPassiveAbility/ShacoPassive", "mSpell", "mSpellCalculations", "ShivDamage", "mFormulaParts", 2, "mCoefficient"]}
+      }
+    },
+    "deceive": {
+      "title": "Deceive (Q), ranks 1 and 2",
+      "sources": ["shaco", "wiki_shaco"],
+      "items": {
+        "mana": {"value": 40, "unit": "mana", "path": ["shaco", "Characters/Shaco/Spells/DeceiveAbility/Deceive", "mSpell", "mana", 0]},
+        "cooldown": {"value": [13, 12.5], "unit": "s", "path": ["shaco", "Characters/Shaco/Spells/DeceiveAbility/Deceive", "mSpell", "cooldownTime"], "pick": [1, 2]},
+        "blink_range": {"value": 400, "unit": "units", "sources": ["wiki_shaco"]},
+        "blink_delay": {"value": 0.125, "unit": "s", "path": ["shaco", "Characters/Shaco/Spells/DeceiveAbility/Deceive", "mSpell", "DataValues", "name=PseudoCastTime", "values", 1]},
+        "stealth": {"value": [2.5, 2.75], "unit": "s", "path": ["shaco", "Characters/Shaco/Spells/DeceiveAbility/Deceive", "mSpell", "DataValues", "name=StealthDuration", "values"], "pick": [1, 2]},
+        "grace": {"value": 0.25, "unit": "s", "path": ["shaco", "Characters/Shaco/Spells/DeceiveAbility/Deceive", "mSpell", "DataValues", "name=ExtraAATime", "values", 1], "note": "The next attack still counts if it starts this long after the stealth ends."},
+        "damage": {"value": [25, 35], "unit": "physical damage", "path": ["shaco", "Characters/Shaco/Spells/DeceiveAbility/Deceive", "mSpell", "DataValues", "name=BaseDamage", "values"], "pick": [1, 2]},
+        "bonus_ad_ratio": {"value": 0.6, "unit": "share of bonus attack damage", "path": ["shaco", "Characters/Shaco/Spells/DeceiveAbility/Deceive", "mSpell", "DataValues", "name=BonusADRatio", "values", 1]},
+        "behind_factor": {"value": 1.6, "unit": "factor", "path": ["shaco", "Characters/Shaco/Spells/DeceiveAbility/Deceive", "mSpell", "DataValues", "name=NonCritBackstabMod", "values", 1], "add": 1, "note": "The file stores the part above 100%. The wiki gives 160%."}
+      }
+    },
+    "smite": {
+      "title": "Smite",
+      "sources": ["shared", "wiki_smite"],
+      "items": {
+        "damage": {"value": 600, "unit": "true damage", "path": ["shared", "Shared/Spells/SummonerSmite", "mSpell", "DataValues", "name=SmiteBaseDamage", "values", 1]},
+        "max_charges": {"value": 2, "unit": "charges", "path": ["shared", "Shared/Spells/SummonerSmite", "mSpell", "mMaxAmmo", 1]},
+        "recharge": {"value": 90, "unit": "s", "path": ["shared", "Shared/Spells/SummonerSmite", "mSpell", "mAmmoRechargeTime", 1]},
+        "cooldown": {"value": 15, "unit": "s", "path": ["shared", "Shared/Spells/SummonerSmite", "mSpell", "cooldownTime", 1]},
+        "range": {"value": 500, "unit": "units", "sources": ["wiki_smite"], "note": "Not used by itself: Shaco stands closer than this whenever he uses Smite."},
+        "start_charges": {"value": 1, "unit": "charges", "sources": ["wiki_smite"]},
+        "recharge_starts": {"value": 48.0, "unit": "s on the game clock", "sources": ["wiki_smite"], "note": "So the second charge is ready at 2:18."}
+      }
+    },
+    "companion": {
+      "title": "Jungle companion (same numbers for all three)",
+      "sources": ["shared", "companions", "wiki_companion"],
+      "items": {
+        "damage_factor": {"value": 1.1, "unit": "factor", "path": ["companions", "Characters/SRU_Jungle_Companions/Spells/PuppyControllerBuff", "mSpell", "DataValues", "name=DamageAmp", "values", 1], "note": "Applies to everything except true damage."},
+        "taken_factor": {"value": 0.5, "unit": "factor", "path": ["companions", "Characters/SRU_Jungle_Companions/Spells/PuppyControllerBuff", "mSpell", "DataValues", "name=MonsterDamageTaken", "values", 1]},
+        "hit_level_1": {"value": 20, "unit": "true damage", "path": ["shared", "Shared/Spells/SummonerSmite", "mSpell", "mSpellCalculations", "PetDPS", "mFormulaParts", 0, "mStartValue"]},
+        "hit_level_18": {"value": 150, "unit": "true damage", "path": ["shared", "Shared/Spells/SummonerSmite", "mSpell", "mSpellCalculations", "PetDPS", "mFormulaParts", 0, "mEndValue"]},
+        "hit_bonus_ad_ratio": {"value": 0.1, "unit": "share of bonus attack damage", "path": ["shared", "Shared/Spells/SummonerSmite", "mSpell", "mSpellCalculations", "PetDPS", "mFormulaParts", 1, "mCoefficient"]},
+        "hit_ap_ratio": {"value": 0.16, "unit": "share of ability power", "path": ["shared", "Shared/Spells/SummonerSmite", "mSpell", "mSpellCalculations", "PetDPS", "mFormulaParts", 2, "mCoefficient"]},
+        "hit_bonus_health_ratio": {"value": 0.04, "unit": "share of bonus health", "path": ["shared", "Shared/Spells/SummonerSmite", "mSpell", "mSpellCalculations", "PetDPS", "mFormulaParts", 3, "mCoefficient"], "note": "Bonus armor and magic resistance count too, but Shaco has none this early."},
+        "hit_interval": {"value": 1.0, "unit": "s", "sources": ["wiki_companion"]},
+        "last_hits": {"value": 2, "unit": "hits", "sources": ["wiki_companion"], "note": "\"After you stop attacking the current camp, the pet will attack two more times before stopping as well.\" We count from his last attack, throw or Smite."},
+        "heal_per_second": {"value": 6, "unit": "health per second", "path": ["shared", "Shared/Spells/SummonerSmite", "mSpell", "mSpellCalculations", "PetHPS", "mFormulaParts", 0, "mLevel1Value"], "disagreement": {"other": "6 to 36, rising every level", "source": "wiki_companion", "why": "The file keeps 6 until level 3 and adds 2 per level from level 4. We use the file."}, "title": "Healing by the companion during a fight"},
+        "heal_growth_from_level": {"value": 4, "unit": "level", "path": ["shared", "Shared/Spells/SummonerSmite", "mSpell", "mSpellCalculations", "PetHPS", "mFormulaParts", 0, "mBreakpoints", 0, "mLevel"]},
+        "heal_growth": {"value": 2, "unit": "health per second per level", "path": ["shared", "Shared/Spells/SummonerSmite", "mSpell", "mSpellCalculations", "PetHPS", "mFormulaParts", 0, "mBreakpoints", 0, "mBonusPerLevelAtAndAfter"]},
+        "experience": {"value": 80, "unit": "experience per large monster", "path": ["companions", "Characters/SRU_Jungle_Companions/Spells/PuppyControllerBuff", "mSpell", "DataValues", "name=TreatXP", "values", 1]},
+        "first_experience": {"value": 150, "unit": "extra experience for the first large monster", "path": ["companions", "Characters/SRU_Jungle_Companions/Spells/PuppyControllerBuff", "mSpell", "DataValues", "name=FirstMonsterBonusXP", "values", 1]},
+        "mana_regen_base": {"value": 8.0, "unit": "percent of missing mana", "sources": ["wiki_companion"]},
+        "mana_regen_per_level": {"value": 0.6153846, "unit": "percent of missing mana", "sources": ["wiki_companion"], "note": "The wiki writes it as level x 8 x 0.1 / 1.3."},
+        "kill_heal_base": {"value": 70, "unit": "health", "path": ["shared", "Shared/Spells/Monster_Heal_Mis", "mSpell", "DataValues", "name=HealBase", "values", 1]},
+        "kill_heal_per_level": {"value": 20, "unit": "health", "path": ["shared", "Shared/Spells/Monster_Heal_Mis", "mSpell", "DataValues", "name=HealPerLevel", "values", 1]},
+        "kill_mana_base": {"value": 15, "unit": "mana", "path": ["shared", "Shared/Spells/Monster_Heal_Mis", "mSpell", "DataValues", "name=ManaBase", "values", 1]},
+        "kill_mana_per_level": {"value": 4, "unit": "mana", "path": ["shared", "Shared/Spells/Monster_Heal_Mis", "mSpell", "DataValues", "name=ManaPerLevel", "values", 1]},
+        "kill_scaling": {"value": 1.25, "unit": "share gained per share missing", "sources": ["wiki_companion"], "note": "The heal grows from nothing to full at 80% missing health. The mana grows from 100% to 225%."},
+        "kill_delay": {"value": 0.3, "unit": "s", "sources": ["wiki_companion"]}
+      }
+    },
+    "build": {
+      "title": "What Shaco brings",
+      "sources": ["perks", "items", "wiki_adaptive"],
+      "items": {
+        "start_gold": {"value": 500, "unit": "gold", "sources": ["wiki_gold"], "note": "Not used by itself: the companion and one potion cost exactly the gold that Shaco starts with."},
+        "companion_gold": {"value": 450, "unit": "gold", "path": ["items", "Items/1101", "price"], "note": "Not used by itself: the companion and one potion cost exactly the gold that Shaco starts with."},
+        "potion_gold": {"value": 50, "unit": "gold", "path": ["items", "Items/2003", "price"], "note": "Not used by itself: the companion and one potion cost exactly the gold that Shaco starts with."},
+        "potion_heal": {"value": 120, "unit": "health", "path": ["items", "Items/2003", "mDataValues", "mName=HealAmount", "mValue"]},
+        "potion_time": {"value": 15, "unit": "s", "path": ["items", "Items/2003", "mDataValues", "mName=PotionDuration", "mValue"]},
+        "adaptive_shards": {"value": 2, "unit": "number", "assumption": true, "title": "Adaptive rune shards", "why": "A common choice. Shards are the only runes in this model, because keystones need an enemy champion."},
+        "adaptive_ad": {"value": 5.4, "unit": "attack damage per shard", "path": ["perks", "Perks/StatMods/Adaptive", "mScript", "mSpellScriptData", "mEffectAmount", "StatGain1"], "note": "Shaco counts as a physical champion until he owns ability power, so the shards give attack damage."},
+        "ability_power": {"value": 0, "unit": "ability power", "sources": ["perks", "items", "wiki_adaptive"], "note": "Adaptive shards give attack damage, and the companion gives no ability power. So AP and AD Shaco have the same first clear."},
+        "health_shards": {"value": 1, "unit": "number", "assumption": true, "title": "Health rune shards", "why": "The same choice: the defensive shard gives health."},
+        "haste_shards": {"value": 0, "unit": "number", "assumption": true, "title": "Ability haste rune shards", "why": "Not taken. The report shows what changes with one in place of an adaptive shard."},
+        "attack_speed_shards": {"value": 0, "unit": "number", "assumption": true, "title": "Attack speed rune shards", "why": "Not taken. The report shows what changes with one in place of an adaptive shard."},
+        "speed_shards": {"value": 0, "unit": "number", "assumption": true, "title": "Movement speed rune shards", "why": "Not taken. The report shows what changes with one in place of an adaptive shard."},
+        "haste_shard": {"value": 8, "unit": "ability haste per shard", "path": ["perks", "Perks/StatMods/CDRScaling", "mScript", "mSpellScriptData", "mEffectAmount", "HasteGain"]},
+        "attack_speed_shard": {"value": 10, "unit": "percent per shard", "path": ["perks", "Perks/StatMods/AttackSpeed", "mScript", "mSpellScriptData", "mEffectAmount", "StatGain"]},
+        "speed_shard": {"value": 2.5, "unit": "percent per shard", "path": ["perks", "Perks/StatMods/MovementSpeed", "mScript", "mSpellScriptData", "mEffectAmount", "StatGain1"]},
+        "health_shard": {"value": 65, "unit": "health per shard", "path": ["perks", "Perks/StatMods/Health", "mScript", "mSpellScriptData", "mEffectAmount", "StatGain"]}
+      }
+    },
+    "crests": {
+      "title": "Buffs from the two buff camps, levels 1 to 5",
+      "sources": ["wiki_blue_crest", "wiki_red_crest"],
+      "items": {
+        "blue_haste": {"value": 10, "unit": "ability haste", "sources": ["wiki_blue_crest"]},
+        "blue_mana_flat": {"value": 5.0, "unit": "mana per second", "sources": ["wiki_blue_crest"], "note": "25 mana every 5 seconds."},
+        "blue_mana_share": {"value": 0.01, "unit": "share of maximum mana per second", "sources": ["wiki_blue_crest"], "note": "5% every 5 seconds."},
+        "red_burn": {"value": 5, "unit": "true damage per instance", "sources": ["wiki_red_crest"]},
+        "red_burn_instances": {"value": 3, "unit": "instances", "sources": ["wiki_red_crest"], "note": "One on the hit and one after each of the next two seconds."},
+        "red_regen_share": {"value": [0.001, 0.001, 0.001, 0.002, 0.002], "unit": "share of maximum health per second, levels 1 to 5", "sources": ["wiki_red_crest"], "note": "0.5% every 5 seconds, 1% from level 4."},
+        "duration": {"value": 120.0, "unit": "s", "sources": ["wiki_blue_crest", "wiki_red_crest"]}
+      }
+    },
+    "movement": {
+      "title": "Walking",
+      "sources": ["wiki_speed", "wiki_homeguard"],
+      "items": {
+        "homestart_bonus": {"value": 1.75, "unit": "share of movement speed", "sources": ["wiki_homeguard"]},
+        "homestart_time": {"value": 15.0, "unit": "s", "sources": ["wiki_homeguard"]},
+        "soft_cap_1": {"value": 415, "unit": "units per second", "sources": ["wiki_speed"]},
+        "soft_cap_1_keep": {"value": 0.8, "unit": "share kept above it", "sources": ["wiki_speed"]},
+        "soft_cap_2": {"value": 490, "unit": "units per second", "sources": ["wiki_speed"]},
+        "soft_cap_2_keep": {"value": 0.5, "unit": "share kept above it", "sources": ["wiki_speed"]}
+      }
+    },
+    "monsters_common": {
+      "title": "Rules shared by all monsters",
+      "sources": ["wiki_monster"],
+      "items": {
+        "reset_heal": {"value": 0.06, "unit": "share of maximum health per second", "sources": ["wiki_monster"]},
+        "reset_time": {"value": 6.0, "unit": "s", "sources": ["wiki_monster"], "note": "After this the monster is treated as fully healed."}
+      }
+    },
+    "blue_sentinel": {
+      "title": "Blue Sentinel",
+      "sources": ["sru_blue", "wiki_blue"],
+      "items": {
+        "health": {"value": 2300, "unit": "health", "path": ["sru_blue", "Characters/SRU_Blue/CharacterRecords/Root", "baseHPModifiable", "baseValue"]},
+        "armor": {"value": 42, "unit": "armor", "path": ["sru_blue", "Characters/SRU_Blue/CharacterRecords/Root", "baseArmorModifiable", "baseValue"]},
+        "magic_resist": {"value": 42, "unit": "magic resistance", "path": ["sru_blue", "Characters/SRU_Blue/CharacterRecords/Root", "baseMR", "baseValue"]},
+        "attack_damage": {"value": 66, "unit": "attack damage", "path": ["sru_blue", "Characters/SRU_Blue/CharacterRecords/Root", "baseDamageModifiable", "baseValue"]},
+        "attack_speed": {"value": 0.493, "unit": "attacks per second", "path": ["sru_blue", "Characters/SRU_Blue/CharacterRecords/Root", "attackSpeedModifiable", "baseValue"]},
+        "experience": {"value": 95, "unit": "experience", "path": ["sru_blue", "Characters/SRU_Blue/CharacterRecords/Root", "expGivenOnDeath"]},
+        "body_radius": {"value": 131, "unit": "units", "path": ["sru_blue", "Characters/SRU_Blue/CharacterRecords/Root", "overrideGameplayCollisionRadius"]},
+        "damage_type": {"value": "physical", "unit": "kind", "sources": ["wiki_blue"]},
+        "current_health_on_hit": {"value": 0.05, "unit": "share of the target's current health", "sources": ["wiki_blue"]},
+        "large": {"value": true, "unit": "yes or no", "sources": ["wiki_blue"]}
+      }
+    },
+    "red_brambleback": {
+      "title": "Red Brambleback",
+      "sources": ["sru_red", "wiki_red"],
+      "items": {
+        "health": {"value": 2300, "unit": "health", "path": ["sru_red", "Characters/SRU_Red/CharacterRecords/Root", "baseHPModifiable", "baseValue"]},
+        "armor": {"value": 42, "unit": "armor", "path": ["sru_red", "Characters/SRU_Red/CharacterRecords/Root", "baseArmorModifiable", "baseValue"]},
+        "magic_resist": {"value": 42, "unit": "magic resistance", "path": ["sru_red", "Characters/SRU_Red/CharacterRecords/Root", "baseMR", "baseValue"]},
+        "attack_damage": {"value": 66, "unit": "attack damage", "path": ["sru_red", "Characters/SRU_Red/CharacterRecords/Root", "baseDamageModifiable", "baseValue"]},
+        "attack_speed": {"value": 0.493, "unit": "attacks per second", "path": ["sru_red", "Characters/SRU_Red/CharacterRecords/Root", "attackSpeedModifiable", "baseValue"]},
+        "experience": {"value": 95, "unit": "experience", "path": ["sru_red", "Characters/SRU_Red/CharacterRecords/Root", "expGivenOnDeath"]},
+        "body_radius": {"value": 120, "unit": "units", "path": ["sru_red", "Characters/SRU_Red/CharacterRecords/Root", "overrideGameplayCollisionRadius"]},
+        "damage_type": {"value": "physical", "unit": "kind", "sources": ["wiki_red"]},
+        "current_health_on_hit": {"value": 0.05, "unit": "share of the target's current health", "sources": ["wiki_red"]},
+        "large": {"value": true, "unit": "yes or no", "sources": ["wiki_red"]}
+      }
+    },
+    "gromp": {
+      "title": "Gromp",
+      "sources": ["sru_gromp", "wiki_gromp"],
+      "items": {
+        "health": {"value": 2050, "unit": "health", "path": ["sru_gromp", "Characters/SRU_Gromp/CharacterRecords/Root", "baseHPModifiable", "baseValue"]},
+        "armor": {"value": 42, "unit": "armor", "path": ["sru_gromp", "Characters/SRU_Gromp/CharacterRecords/Root", "baseArmorModifiable", "baseValue"]},
+        "magic_resist": {"value": 42, "unit": "magic resistance", "path": ["sru_gromp", "Characters/SRU_Gromp/CharacterRecords/Root", "baseMR", "baseValue"]},
+        "attack_damage": {"value": 70, "unit": "attack damage", "path": ["sru_gromp", "Characters/SRU_Gromp/CharacterRecords/Root", "baseDamageModifiable", "baseValue"]},
+        "attack_speed": {"value": 0.425, "unit": "attacks per second", "path": ["sru_gromp", "Characters/SRU_Gromp/CharacterRecords/Root", "attackSpeedModifiable", "baseValue"]},
+        "experience": {"value": 120, "unit": "experience", "path": ["sru_gromp", "Characters/SRU_Gromp/CharacterRecords/Root", "expGivenOnDeath"]},
+        "body_radius": {"value": 120, "unit": "units", "path": ["sru_gromp", "Characters/SRU_Gromp/CharacterRecords/Root", "overrideGameplayCollisionRadius"]},
+        "damage_type": {"value": "magic", "unit": "kind", "sources": ["wiki_gromp"]},
+        "current_health_on_hit": {"value": 0.05, "unit": "share of the target's current health", "sources": ["wiki_gromp"]},
+        "large": {"value": true, "unit": "yes or no", "sources": ["wiki_gromp"]}
+      },
+      "note": "The file holds a second record with 2600 health and 350 experience. It belongs to another game mode. The map file places every camp monster with the record named Root."
+    },
+    "greater_murk_wolf": {
+      "title": "Greater Murk Wolf",
+      "sources": ["sru_murkwolf", "wiki_wolves"],
+      "items": {
+        "health": {"value": 1600, "unit": "health", "path": ["sru_murkwolf", "Characters/SRU_Murkwolf/CharacterRecords/Root", "baseHPModifiable", "baseValue"]},
+        "armor": {"value": 42, "unit": "armor", "path": ["sru_murkwolf", "Characters/SRU_Murkwolf/CharacterRecords/Root", "baseArmorModifiable", "baseValue"]},
+        "magic_resist": {"value": 42, "unit": "magic resistance", "path": ["sru_murkwolf", "Characters/SRU_Murkwolf/CharacterRecords/Root", "baseMR", "baseValue"]},
+        "attack_damage": {"value": 30, "unit": "attack damage", "path": ["sru_murkwolf", "Characters/SRU_Murkwolf/CharacterRecords/Root", "baseDamageModifiable", "baseValue"]},
+        "attack_speed": {"value": 0.625, "unit": "attacks per second", "path": ["sru_murkwolf", "Characters/SRU_Murkwolf/CharacterRecords/Root", "attackSpeedModifiable", "baseValue"]},
+        "experience": {"value": 50, "unit": "experience", "path": ["sru_murkwolf", "Characters/SRU_Murkwolf/CharacterRecords/Root", "expGivenOnDeath"]},
+        "body_radius": {"value": 80, "unit": "units", "path": ["sru_murkwolf", "Characters/SRU_Murkwolf/CharacterRecords/Root", "overrideGameplayCollisionRadius"]},
+        "damage_type": {"value": "physical", "unit": "kind", "sources": ["wiki_wolves"]},
+        "current_health_on_hit": {"value": 0.03, "unit": "share of the target's current health", "sources": ["wiki_wolves"]},
+        "large": {"value": true, "unit": "yes or no", "sources": ["wiki_wolves"]}
+      }
+    },
+    "murk_wolf": {
+      "title": "Murk Wolf",
+      "sources": ["sru_murkwolfmini", "wiki_wolves"],
+      "items": {
+        "health": {"value": 630, "unit": "health", "path": ["sru_murkwolfmini", "Characters/SRU_MurkwolfMini/CharacterRecords/Root", "baseHPModifiable", "baseValue"]},
+        "armor": {"value": 20, "unit": "armor", "path": ["sru_murkwolfmini", "Characters/SRU_MurkwolfMini/CharacterRecords/Root", "baseArmorModifiable", "baseValue"]},
+        "magic_resist": {"value": 20, "unit": "magic resistance", "path": ["sru_murkwolfmini", "Characters/SRU_MurkwolfMini/CharacterRecords/Root", "baseMR", "baseValue"]},
+        "attack_damage": {"value": 10, "unit": "attack damage", "sources": ["wiki_wolves"], "note": "The game file leaves this field out, which means the file format's default. The wiki gives 10."},
+        "attack_speed": {"value": 0.625, "unit": "attacks per second", "path": ["sru_murkwolfmini", "Characters/SRU_MurkwolfMini/CharacterRecords/Root", "attackSpeedModifiable", "baseValue"]},
+        "experience": {"value": 15, "unit": "experience", "path": ["sru_murkwolfmini", "Characters/SRU_MurkwolfMini/CharacterRecords/Root", "expGivenOnDeath"]},
+        "body_radius": {"value": 50, "unit": "units", "path": ["sru_murkwolfmini", "Characters/SRU_MurkwolfMini/CharacterRecords/Root", "overrideGameplayCollisionRadius"]},
+        "damage_type": {"value": "physical", "unit": "kind", "sources": ["wiki_wolves"]},
+        "current_health_on_hit": {"value": 0.0, "unit": "share of the target's current health", "sources": ["wiki_wolves"]},
+        "large": {"value": false, "unit": "yes or no", "sources": ["wiki_wolves"]}
+      }
+    },
+    "crimson_raptor": {
+      "title": "Crimson Raptor",
+      "sources": ["sru_razorbeak", "wiki_raptors"],
+      "items": {
+        "health": {"value": 1200, "unit": "health", "path": ["sru_razorbeak", "Characters/SRU_Razorbeak/CharacterRecords/Root", "baseHPModifiable", "baseValue"]},
+        "armor": {"value": 42, "unit": "armor", "path": ["sru_razorbeak", "Characters/SRU_Razorbeak/CharacterRecords/Root", "baseArmorModifiable", "baseValue"]},
+        "magic_resist": {"value": 42, "unit": "magic resistance", "path": ["sru_razorbeak", "Characters/SRU_Razorbeak/CharacterRecords/Root", "baseMR", "baseValue"]},
+        "attack_damage": {"value": 17, "unit": "attack damage", "path": ["sru_razorbeak", "Characters/SRU_Razorbeak/CharacterRecords/Root", "baseDamageModifiable", "baseValue"]},
+        "attack_speed": {"value": 0.667, "unit": "attacks per second", "path": ["sru_razorbeak", "Characters/SRU_Razorbeak/CharacterRecords/Root", "attackSpeedModifiable", "baseValue"]},
+        "experience": {"value": 20, "unit": "experience", "path": ["sru_razorbeak", "Characters/SRU_Razorbeak/CharacterRecords/Root", "expGivenOnDeath"]},
+        "body_radius": {"value": 75, "unit": "units", "path": ["sru_razorbeak", "Characters/SRU_Razorbeak/CharacterRecords/Root", "overrideGameplayCollisionRadius"]},
+        "damage_type": {"value": "physical", "unit": "kind", "sources": ["wiki_raptors"]},
+        "current_health_on_hit": {"value": 0.03, "unit": "share of the target's current health", "sources": ["wiki_raptors"]},
+        "large": {"value": true, "unit": "yes or no", "sources": ["wiki_raptors"]},
+        "move_speed": {"value": 450, "unit": "units per second", "path": ["sru_razorbeak", "Characters/SRU_Razorbeak/CharacterRecords/Root", "baseMoveSpeedModifiable", "baseValue"]}
+      }
+    },
+    "raptor": {
+      "title": "Raptor",
+      "sources": ["sru_razorbeakmini", "wiki_raptors"],
+      "items": {
+        "health": {"value": 500, "unit": "health", "path": ["sru_razorbeakmini", "Characters/SRU_RazorbeakMini/CharacterRecords/Root", "baseHPModifiable", "baseValue"]},
+        "armor": {"value": 20, "unit": "armor", "path": ["sru_razorbeakmini", "Characters/SRU_RazorbeakMini/CharacterRecords/Root", "baseArmorModifiable", "baseValue"]},
+        "magic_resist": {"value": 20, "unit": "magic resistance", "path": ["sru_razorbeakmini", "Characters/SRU_RazorbeakMini/CharacterRecords/Root", "baseMR", "baseValue"]},
+        "attack_damage": {"value": 7, "unit": "attack damage", "path": ["sru_razorbeakmini", "Characters/SRU_RazorbeakMini/CharacterRecords/Root", "baseDamageModifiable", "baseValue"]},
+        "attack_speed": {"value": 1, "unit": "attacks per second", "path": ["sru_razorbeakmini", "Characters/SRU_RazorbeakMini/CharacterRecords/Root", "attackSpeedModifiable", "baseValue"]},
+        "experience": {"value": 10, "unit": "experience", "path": ["sru_razorbeakmini", "Characters/SRU_RazorbeakMini/CharacterRecords/Root", "expGivenOnDeath"]},
+        "body_radius": {"value": 50, "unit": "units", "path": ["sru_razorbeakmini", "Characters/SRU_RazorbeakMini/CharacterRecords/Root", "overrideGameplayCollisionRadius"]},
+        "damage_type": {"value": "physical", "unit": "kind", "sources": ["wiki_raptors"]},
+        "current_health_on_hit": {"value": 0.0, "unit": "share of the target's current health", "sources": ["wiki_raptors"]},
+        "large": {"value": false, "unit": "yes or no", "sources": ["wiki_raptors"]}
+      }
+    },
+    "ancient_krug": {
+      "title": "Ancient Krug",
+      "sources": ["sru_krug", "wiki_krugs"],
+      "items": {
+        "health": {"value": 1400, "unit": "health", "path": ["sru_krug", "Characters/SRU_Krug/CharacterRecords/Root", "baseHPModifiable", "baseValue"], "disagreement": {"other": 1350, "source": "wiki_krugs", "why": "The game loads the file, so we use the file."}, "title": "Health of the Ancient Krug"},
+        "armor": {"value": 42, "unit": "armor", "path": ["sru_krug", "Characters/SRU_Krug/CharacterRecords/Root", "baseArmorModifiable", "baseValue"]},
+        "magic_resist": {"value": 42, "unit": "magic resistance", "path": ["sru_krug", "Characters/SRU_Krug/CharacterRecords/Root", "baseMR", "baseValue"]},
+        "attack_damage": {"value": 57, "unit": "attack damage", "path": ["sru_krug", "Characters/SRU_Krug/CharacterRecords/Root", "baseDamageModifiable", "baseValue"]},
+        "attack_speed": {"value": 0.613, "unit": "attacks per second", "path": ["sru_krug", "Characters/SRU_Krug/CharacterRecords/Root", "attackSpeedModifiable", "baseValue"]},
+        "experience": {"value": 15, "unit": "experience", "path": ["sru_krug", "Characters/SRU_Krug/CharacterRecords/Root", "expGivenOnDeath"]},
+        "body_radius": {"value": 100, "unit": "units", "path": ["sru_krug", "Characters/SRU_Krug/CharacterRecords/Root", "overrideGameplayCollisionRadius"]},
+        "damage_type": {"value": "physical", "unit": "kind", "sources": ["wiki_krugs"]},
+        "current_health_on_hit": {"value": 0.03, "unit": "share of the target's current health", "sources": ["wiki_krugs"]},
+        "large": {"value": true, "unit": "yes or no", "sources": ["wiki_krugs"]},
+        "splits_into": {"value": 4, "unit": "Mini Krugs", "sources": ["wiki_krugs"]}
+      }
+    },
+    "krug": {
+      "title": "Krug",
+      "sources": ["sru_krugmini", "wiki_krugs"],
+      "items": {
+        "health": {"value": 650, "unit": "health", "path": ["sru_krugmini", "Characters/SRU_KrugMini/CharacterRecords/Root", "baseHPModifiable", "baseValue"]},
+        "armor": {"value": 20, "unit": "armor", "path": ["sru_krugmini", "Characters/SRU_KrugMini/CharacterRecords/Root", "baseArmorModifiable", "baseValue"]},
+        "magic_resist": {"value": 20, "unit": "magic resistance", "path": ["sru_krugmini", "Characters/SRU_KrugMini/CharacterRecords/Root", "baseMR", "baseValue"]},
+        "attack_damage": {"value": 20, "unit": "attack damage", "path": ["sru_krugmini", "Characters/SRU_KrugMini/CharacterRecords/Root", "baseDamageModifiable", "baseValue"]},
+        "attack_speed": {"value": 0.613, "unit": "attacks per second", "path": ["sru_krugmini", "Characters/SRU_KrugMini/CharacterRecords/Root", "attackSpeedModifiable", "baseValue"]},
+        "experience": {"value": 10, "unit": "experience", "path": ["sru_krugmini", "Characters/SRU_KrugMini/CharacterRecords/Root", "expGivenOnDeath"]},
+        "body_radius": {"value": 50, "unit": "units", "path": ["sru_krugmini", "Characters/SRU_KrugMini/CharacterRecords/Root", "overrideGameplayCollisionRadius"]},
+        "damage_type": {"value": "physical", "unit": "kind", "sources": ["wiki_krugs"]},
+        "current_health_on_hit": {"value": 0.0, "unit": "share of the target's current health", "sources": ["wiki_krugs"]},
+        "large": {"value": false, "unit": "yes or no", "sources": ["wiki_krugs"]},
+        "splits_into": {"value": 2, "unit": "Mini Krugs", "sources": ["wiki_krugs"]}
+      }
+    },
+    "mini_krug": {
+      "title": "Mini Krug",
+      "sources": ["sru_krugminimini", "wiki_krugs"],
+      "items": {
+        "health": {"value": 60, "unit": "health", "path": ["sru_krugminimini", "Characters/SRU_KrugMiniMini/CharacterRecords/Root", "baseHPModifiable", "baseValue"]},
+        "armor": {"value": 20, "unit": "armor", "path": ["sru_krugminimini", "Characters/SRU_KrugMiniMini/CharacterRecords/Root", "baseArmorModifiable", "baseValue"]},
+        "magic_resist": {"value": 20, "unit": "magic resistance", "path": ["sru_krugminimini", "Characters/SRU_KrugMiniMini/CharacterRecords/Root", "baseMR", "baseValue"]},
+        "attack_damage": {"value": 13, "unit": "attack damage", "path": ["sru_krugminimini", "Characters/SRU_KrugMiniMini/CharacterRecords/Root", "baseDamageModifiable", "baseValue"]},
+        "attack_speed": {"value": 0.613, "unit": "attacks per second", "path": ["sru_krugminimini", "Characters/SRU_KrugMiniMini/CharacterRecords/Root", "attackSpeedModifiable", "baseValue"]},
+        "experience": {"value": 16, "unit": "experience", "path": ["sru_krugminimini", "Characters/SRU_KrugMiniMini/CharacterRecords/Root", "expGivenOnDeath"]},
+        "body_radius": {"value": 25, "unit": "units", "path": ["sru_krugminimini", "Characters/SRU_KrugMiniMini/CharacterRecords/Root", "overrideGameplayCollisionRadius"]},
+        "damage_type": {"value": "physical", "unit": "kind", "sources": ["wiki_krugs"]},
+        "current_health_on_hit": {"value": 0.0, "unit": "share of the target's current health", "sources": ["wiki_krugs"]},
+        "large": {"value": false, "unit": "yes or no", "sources": ["wiki_krugs"]}
+      }
+    },
+    "opening": {
+      "title": "The start of the game",
+      "sources": ["guide_skillcapped"],
+      "items": {
+        "first_box_at": {"value": 25.0, "unit": "s on the game clock", "sources": ["guide_skillcapped"], "note": "\"Place a box down ASAP at 0:25\" at the raptor camp."},
+        "leave_base": {"value": "in time for the first box of the guide", "unit": "rule", "assumption": true, "title": "Shaco leaves the base", "why": "No source says when the way out of the base opens. The Skill-Capped guide says when its first box goes down at the raptors. We count back the cast and the walk from there, for the mean of the two map sides."}
+      }
+    },
+    "model": {
+      "title": "Choices of this simulator that no source settles",
+      "sources": [],
+      "items": {
+        "first_shot_delay": {"value": 0.5, "unit": "s", "assumption": true, "title": "Time until the first shot of a box", "why": "A sprung box fires every 0.5 s for 5 s. No source says when the first shot comes. We count it after 0.5 s."},
+        "shots": {"value": 10, "unit": "number", "assumption": true, "title": "Shots of a box, all hits", "why": "5 s at one shot every 0.5 s. All ten hit, because monsters stay near a box or attack it. The Skill-Capped guide leaves camps at 20 to 30% health for a box to finish, which needs about that many."},
+        "boxes_get_companion_bonus": {"value": true, "unit": "yes or no", "assumption": true, "title": "Boxes get the companion's damage bonus", "why": "The companion gives 10% more damage to monsters. The wiki does not say whether boxes count as your damage. We say yes. The report compares the damage of two boxes with a number from the Skill-Capped guide."},
+        "backstab_when": {"value": "feared, not yet fighting, or unable to see Shaco", "unit": "rule", "assumption": true, "title": "Backstab counts when the monster is", "why": "A feared monster turns its back. A camp that is not fighting yet can be hit from behind. At all other times it faces Shaco."},
+        "average_level": {"value": "Shaco's own level", "unit": "rule", "assumption": true, "title": "Average level of all champions", "why": "The healing after a kill grows with the average level of all ten champions. We use the level of Shaco."},
+        "companion_first_hit": {"value": 1.0, "unit": "s", "assumption": true, "title": "First hit of the companion after", "why": "The companion hits once per second. We count its first hit one second after the fight starts."},
+        "companion_hits_feared": {"value": true, "unit": "yes or no", "assumption": true, "title": "The companion hits feared monsters", "why": "The companion hits monsters that are attacking you. We count a feared monster as still attacking."},
+        "monster_windup": {"value": 0.3, "unit": "share of the attack", "assumption": true, "title": "The first hit of a monster lands after", "why": "A monster hits 30% into its attack, the default of the game files. Some monsters differ by up to 12 points, which moves a hit by a few tenths of a second."},
+        "mini_spawn_delay": {"value": 1.0, "unit": "s", "assumption": true, "title": "Mini Krugs appear after", "why": "The wiki says that Mini Krugs appear over one second. We let them all appear at its end."},
+        "mana_regen_seconds": {"value": 5.0, "unit": "s", "sources": ["wiki_mana"], "assumption": true, "title": "The companion's share of missing mana comes every", "why": "The companion gives a share of missing mana as mana regeneration. The wiki measures mana regeneration per 5 s, so we read the share that way."},
+        "patience": {"value": 3.0, "unit": "s", "assumption": true, "title": "Monsters stay angry for", "why": "How long monsters stay angry without Shaco in reach, or away from home. After that they walk back and heal. No source gives the time."},
+        "raptors_walk_to_red": {"value": true, "unit": "yes or no", "sources": ["guide_skillcapped"], "assumption": true, "title": "The Raptors can follow Shaco to Red Buff", "why": "The Skill-Capped guide says that boxes hurt the raptors while you fight Red Buff, and that the big one then walks to you. We allow this for that one pair of camps and no other."},
+        "stand_towards_next": {"value": 1.0, "unit": "share of melee reach", "assumption": true, "title": "Shaco ends a fight nearer to the next camp by", "why": "Shaco can step around a camp between two attacks. So he ends each fight on the side that faces the next camp, at melee reach."},
+        "walk_scale": {"value": 1.0, "unit": "factor", "assumption": true, "title": "Factor on all walks", "why": "Distances were measured on the minimap, where one pixel is 29 units. They can be a few percent off."},
+        "reaction": {"value": 0.0, "unit": "s", "assumption": true, "title": "Time lost before every attack, box and throw", "why": "Zero means perfect hands. Smite and Deceive lose nothing in any case, because Shaco can use them while he attacks or walks."},
+        "potion_below": {"value": 0.5, "unit": "share of maximum health", "assumption": true, "title": "Shaco drinks his potion below", "why": "At half health the whole potion fits in, and there is still time to drink it."},
+        "give_up_after": {"value": 300.0, "unit": "s on the game clock", "assumption": true, "title": "A clear fails after", "why": "None of 3,000 random plans took that long. The limit only stops a plan that cannot finish."}
+      }
+    }
+  },
+  "camps": {
+    "note": "The game files do not show when a camp appears. The wiki does, on the page of each camp and on the page of patch 26.01.",
+    "items": {
+      "Blue Buff": {"spawn": 55.0, "monsters": [["blue_sentinel", 1]], "sources": ["wiki_blue", "wiki_v2601"]},
+      "Gromp": {"spawn": 67.0, "monsters": [["gromp", 1]], "sources": ["wiki_gromp", "wiki_v2601"]},
+      "Wolves": {"spawn": 55.0, "monsters": [["greater_murk_wolf", 1], ["murk_wolf", 2]], "sources": ["wiki_wolves", "wiki_v2601"]},
+      "Raptors": {"spawn": 55.0, "monsters": [["crimson_raptor", 1], ["raptor", 5]], "sources": ["wiki_raptors", "wiki_v2601"]},
+      "Red Buff": {"spawn": 55.0, "monsters": [["red_brambleback", 1]], "sources": ["wiki_red", "wiki_v2601"]},
+      "Krugs": {"spawn": 67.0, "monsters": [["ancient_krug", 1], ["krug", 1]], "sources": ["wiki_krugs", "wiki_v2601"]}
+    }
+  },
+  "map": {
+    "sources": ["jungle_map", "minimap"],
+    "size": {"at": [14820.5, 14881.5], "path": ["jungle_map", "Maps/MapGeometry/Map11/Base_SRX", "boundsMax"]},
+    "pixel": 29.1,
+    "note": "Camp markers, spawn points and the size of the map are read from the game file. The ways were measured on the walls of the minimap picture by \"python shaco_clear_optimizer.py --measure-map\". One pixel of the picture is as many game units wide as \"pixel\" says. A hop is one Deceive blink of up to 400 units, placed where it shortens the way most: the walk before it and the walk after it. The walls of the bases are not in the picture, so the walks from the base can be slightly short.",
+    "sides": {
+      "blue": {
+        "spawn": {"at": [394, 461], "path": ["jungle_map", "{183e98d5}", "items", "{3d96eb14}", "transform", 3]},
+        "camps": {
+          "Blue Buff": {"at": [3893.9, 7869.8], "path": ["jungle_map", "Maps/MapGeometry/Map11/Chunks/SRS_Jungle", "items", "{78373878}", "transform", 3]},
+          "Gromp": {"at": [2177.8, 8429.7], "path": ["jungle_map", "Maps/MapGeometry/Map11/Chunks/SRS_Jungle", "items", "{163e525e}", "transform", 3]},
+          "Wolves": {"at": [3813.4, 6466.8], "path": ["jungle_map", "Maps/MapGeometry/Map11/Chunks/SRS_Jungle", "items", "{8e4dbd20}", "transform", 3]},
+          "Raptors": {"at": [6969, 5422], "path": ["jungle_map", "Maps/MapGeometry/Map11/Chunks/SRS_Jungle", "items", "{9d0e7aac}", "transform", 3]},
+          "Red Buff": {"at": [7765.2, 4020.2], "path": ["jungle_map", "Maps/MapGeometry/Map11/Chunks/SRS_Jungle", "items", "{5f8d7bea}", "transform", 3]},
+          "Krugs": {"at": [8390, 2675], "path": ["jungle_map", "Maps/MapGeometry/Map11/Chunks/SRS_Jungle", "items", "{44b899d1}", "transform", 3]}
+        },
+        "from_base": {
+          "Blue Buff": {"walk": 8535, "route": [[391, 451], [2591, 5711], [2793, 7019], [3141, 7572], [3372, 7804], [3893, 7862]]},
+          "Gromp": {"walk": 8711, "route": [[391, 451], [2620, 5799], [2793, 7688], [2678, 8066], [2185, 8444]]},
+          "Wolves": {"walk": 8195, "route": [[391, 451], [4733, 5566], [4762, 5740], [4675, 5828], [4009, 6031], [3806, 6467]]},
+          "Raptors": {"walk": 8393, "route": [[391, 451], [5601, 3793], [6817, 4839], [6962, 5421]]},
+          "Red Buff": {"walk": 8645, "route": [[391, 451], [5977, 1729], [7772, 4026]]},
+          "Krugs": {"walk": 8639, "route": [[391, 451], [5977, 1729], [6238, 2107], [6614, 2485], [6846, 2601], [8004, 2398], [8380, 2689]]}
+        },
+        "legs": {
+          "Blue Buff - Gromp": {"walk": 1806, "route": [[3893, 7862], [2185, 8444]], "hop": [366, 1044], "hop_route": [[[3893, 7862], [3546, 7978]], [[3170, 8095], [2185, 8444]]]},
+          "Blue Buff - Wolves": {"walk": 2192, "route": [[3893, 7862], [3372, 7804], [3112, 7513], [3459, 6816], [3806, 6467]], "hop": [130, 1106], "hop_route": [[[3893, 7862], [3835, 7746]], [[3720, 7368], [3459, 6816], [3806, 6467]]]},
+          "Blue Buff - Raptors": {"walk": 6339, "route": [[3893, 7862], [3372, 7804], [3141, 7572], [3141, 7455], [4299, 7106], [4501, 6903], [5022, 6002], [6614, 4810], [6817, 4839], [6962, 5421]], "hop": [105, 4486], "hop_route": [[[3893, 7862], [3951, 7775]], [[4183, 7455], [4906, 6118], [6556, 4839], [6817, 4839], [6962, 5421]]]},
+          "Blue Buff - Red Buff": {"walk": 7183, "route": [[3893, 7862], [3372, 7804], [3112, 7513], [3459, 6816], [4009, 6031], [4675, 5828], [6556, 4549], [7309, 3822], [7772, 4026]], "hop": [105, 5352], "hop_route": [[[3893, 7862], [3951, 7775]], [[4183, 7455], [4906, 6118], [6209, 4839], [7309, 3822], [7772, 4026]]]},
+          "Blue Buff - Krugs": {"walk": 8778, "route": [[3893, 7862], [3372, 7804], [3112, 7513], [3459, 6816], [3951, 6089], [4675, 5828], [6556, 4549], [7598, 2630], [7772, 2456], [8062, 2427], [8380, 2689]], "hop": [105, 6945], "hop_route": [[[3893, 7862], [3951, 7775]], [[4183, 7455], [4906, 6118], [6585, 4520], [7598, 2630], [7772, 2456], [8004, 2398], [8380, 2689]]]},
+          "Gromp - Wolves": {"walk": 2588, "route": [[2185, 8444], [2678, 8066], [3459, 6816], [3806, 6467]], "hop": [453, 1724], "hop_route": [[[2185, 8444], [2533, 8153]], [[2764, 7833], [3459, 6816], [3806, 6467]]]},
+          "Gromp - Raptors": {"walk": 6735, "route": [[2185, 8444], [2649, 8095], [3141, 7455], [4299, 7106], [4501, 6903], [5022, 6002], [6614, 4810], [6817, 4839], [6962, 5421]], "hop": [5269, 295], "hop_route": [[[2185, 8444], [2649, 8095], [3141, 7455], [4299, 7106], [4501, 6903], [5022, 6002], [6296, 5595]], [[6672, 5479], [6962, 5421]]]},
+          "Gromp - Red Buff": {"walk": 7579, "route": [[2185, 8444], [2678, 8066], [4009, 6031], [4675, 5828], [6556, 4549], [7309, 3822], [7772, 4026]], "hop": [6574, 354], "hop_route": [[[2185, 8444], [2649, 8095], [3141, 7455], [4299, 7106], [4501, 6903], [4993, 6031], [5920, 5275], [7164, 4462]], [[7483, 4229], [7772, 4026]]]},
+          "Gromp - Krugs": {"walk": 9173, "route": [[2185, 8444], [2678, 8066], [4009, 6031], [4675, 5828], [6585, 4520], [7598, 2630], [7772, 2456], [8062, 2427], [8380, 2689]], "hop": [8016, 226], "hop_route": [[[2185, 8444], [2678, 8066], [4009, 6031], [4675, 5828], [6556, 4549], [7975, 3154]], [[8206, 2834], [8380, 2689]]]},
+          "Wolves - Raptors": {"walk": 4187, "route": [[3806, 6467], [4009, 6031], [4675, 5828], [6614, 4810], [6817, 4839], [6962, 5421]], "hop": [2815, 295], "hop_route": [[[3806, 6467], [4009, 6031], [6296, 5595]], [[6672, 5479], [6962, 5421]]]},
+          "Wolves - Red Buff": {"walk": 5011, "route": [[3806, 6467], [4009, 6031], [4675, 5828], [6556, 4549], [7309, 3822], [7772, 4026]], "hop": [4012, 363], "hop_route": [[[3806, 6467], [4009, 6031], [4675, 5828], [7135, 4432]], [[7454, 4200], [7772, 4026]]]},
+          "Wolves - Krugs": {"walk": 6605, "route": [[3806, 6467], [4009, 6031], [4675, 5828], [6585, 4520], [7598, 2630], [7772, 2456], [8062, 2427], [8380, 2689]], "hop": [5448, 226], "hop_route": [[[3806, 6467], [4009, 6031], [4675, 5828], [6556, 4549], [7975, 3154]], [[8206, 2834], [8380, 2689]]]},
+          "Raptors - Red Buff": {"walk": 2166, "route": [[6962, 5421], [7193, 3967], [7309, 3822], [7772, 4026]], "hop": [922, 299], "hop_route": [[[6962, 5421], [7396, 4607]], [[7627, 4287], [7772, 4026]]]},
+          "Raptors - Krugs": {"walk": 3836, "route": [[6962, 5421], [7164, 3938], [7598, 2630], [7772, 2456], [7975, 2398], [8380, 2689]], "hop": [2624, 205], "hop_route": [[[6962, 5421], [7193, 3967], [8004, 3154]], [[8235, 2834], [8380, 2689]]]},
+          "Red Buff - Krugs": {"walk": 2379, "route": [[7772, 4026], [7569, 2921], [7598, 2630], [7772, 2456], [7975, 2398], [8380, 2689]], "hop": [885, 195], "hop_route": [[[7772, 4026], [8119, 3212]], [[8293, 2863], [8380, 2689]]]}
+        }
+      },
+      "red": {
+        "spawn": {"at": [14340, 14391], "path": ["jungle_map", "{183e98d5}", "items", "{97923a1c}", "transform", 3]},
+        "camps": {
+          "Blue Buff": {"at": [11031.7, 6990.8], "path": ["jungle_map", "Maps/MapGeometry/Map11/Chunks/SRS_Jungle", "items", "{b0528add}", "transform", 3]},
+          "Gromp": {"at": [12625.6, 6434.2], "path": ["jungle_map", "Maps/MapGeometry/Map11/Chunks/SRS_Jungle", "items", "{789acc87}", "transform", 3]},
+          "Wolves": {"at": [10979.8, 8356.9], "path": ["jungle_map", "Maps/MapGeometry/Map11/Chunks/SRS_Jungle", "items", "{f15c8aff}", "transform", 3]},
+          "Raptors": {"at": [7861, 9575], "path": ["jungle_map", "Maps/MapGeometry/Map11/Chunks/SRS_Jungle", "items", "{9fc8e52d}", "transform", 3]},
+          "Red Buff": {"at": [7101.9, 10900.5], "path": ["jungle_map", "Maps/MapGeometry/Map11/Chunks/SRS_Jungle", "items", "{c520876f}", "transform", 3]},
+          "Krugs": {"at": [6449, 12199], "path": ["jungle_map", "Maps/MapGeometry/Map11/Chunks/SRS_Jungle", "items", "{4ca5f2bd}", "transform", 3]}
+        },
+        "from_base": {
+          "Blue Buff": {"walk": 8350, "route": [[14343, 14402], [12259, 9170], [11998, 7804], [11564, 7165], [11043, 6990]]},
+          "Gromp": {"walk": 8622, "route": [[14343, 14402], [12230, 9083], [12114, 6903], [12259, 6700], [12635, 6438]]},
+          "Wolves": {"walk": 8216, "route": [[14343, 14402], [12259, 9170], [11998, 7804], [11911, 7775], [10985, 8356]]},
+          "Raptors": {"walk": 8197, "route": [[14343, 14402], [9133, 11118], [8062, 10100], [7859, 9577]]},
+          "Red Buff": {"walk": 8475, "route": [[14343, 14402], [8901, 13181], [8583, 12716], [7598, 11612], [7106, 10914]]},
+          "Krugs": {"walk": 8514, "route": [[14343, 14402], [8901, 13181], [8583, 12716], [8351, 12513], [7801, 12367], [6817, 12513], [6441, 12193]]}
+        },
+        "legs": {
+          "Blue Buff - Gromp": {"walk": 1689, "route": [[11043, 6990], [12635, 6438]], "hop": [183, 1108], "hop_route": [[[11043, 6990], [11217, 6932]], [[11593, 6816], [12635, 6438]]]},
+          "Blue Buff - Wolves": {"walk": 2076, "route": [[11043, 6990], [11564, 7165], [11709, 7368], [11419, 8037], [10985, 8356]], "hop": [184, 1074], "hop_route": [[[11043, 6990], [11101, 7165]], [[11217, 7542], [11419, 8037], [10985, 8356]]]},
+          "Blue Buff - Raptors": {"walk": 6156, "route": [[11043, 6990], [11564, 7165], [11709, 7339], [11680, 7426], [10551, 7775], [10406, 7920], [9943, 8763], [8264, 10100], [8062, 10100], [7859, 9577]], "hop": [209, 4412], "hop_route": [[[11043, 6990], [10927, 7165]], [[10696, 7484], [9943, 8763], [8322, 10071], [8062, 10100], [7859, 9577]]]},
+          "Blue Buff - Red Buff": {"walk": 6988, "route": [[11043, 6990], [11564, 7165], [11709, 7339], [11680, 7426], [10551, 7775], [10406, 7920], [9943, 8763], [7569, 11030], [7106, 10914]], "hop": [209, 5247], "hop_route": [[[11043, 6990], [10927, 7165]], [[10696, 7484], [9943, 8763], [7627, 11001], [7106, 10914]]]},
+          "Blue Buff - Krugs": {"walk": 8719, "route": [[11043, 6990], [11564, 7165], [11709, 7397], [10754, 7688], [10406, 7920], [9943, 8763], [8177, 10478], [7106, 12425], [6875, 12513], [6759, 12484], [6441, 12193]], "hop": [209, 6977], "hop_route": [[[11043, 6990], [10927, 7165]], [[10696, 7484], [9943, 8763], [8177, 10478], [7164, 12367], [7077, 12455], [6817, 12513], [6441, 12193]]]},
+          "Gromp - Wolves": {"walk": 2580, "route": [[12635, 6438], [12172, 6787], [11419, 8037], [10985, 8356]], "hop": [1725, 431], "hop_route": [[[12635, 6438], [12172, 6787], [11506, 7717]], [[11275, 8037], [10985, 8356]]]},
+          "Gromp - Raptors": {"walk": 6669, "route": [[12635, 6438], [12201, 6758], [11680, 7426], [10551, 7775], [10406, 7920], [9943, 8763], [8264, 10100], [8062, 10100], [7859, 9577]], "hop": [5284, 354], "hop_route": [[[12635, 6438], [11998, 6961], [11680, 7426], [10551, 7775], [9856, 8850], [8467, 9141]], [[8148, 9374], [7859, 9577]]]},
+          "Gromp - Red Buff": {"walk": 7502, "route": [[12635, 6438], [11998, 6961], [11680, 7426], [10551, 7775], [10406, 7920], [9943, 8763], [7569, 11030], [7106, 10914]], "hop": [6523, 394], "hop_route": [[[12635, 6438], [12201, 6758], [11680, 7426], [10551, 7775], [10406, 7920], [9943, 8763], [9393, 9315], [7743, 10449]], [[7425, 10682], [7106, 10914]]]},
+          "Gromp - Krugs": {"walk": 9233, "route": [[12635, 6438], [11998, 6961], [11680, 7426], [10754, 7688], [10406, 7920], [9943, 8763], [8177, 10478], [7106, 12425], [6875, 12513], [6759, 12484], [6441, 12193]], "hop": [8050, 205], "hop_route": [[[12635, 6438], [11998, 6961], [11680, 7426], [10551, 7775], [10406, 7920], [9943, 8763], [6846, 11757]], [[6585, 12048], [6441, 12193]]]},
+          "Wolves - Raptors": {"walk": 4214, "route": [[10985, 8356], [10869, 8850], [9856, 9141], [8264, 10100], [8062, 10100], [7859, 9577]], "hop": [2972, 318], "hop_route": [[[10985, 8356], [10869, 8850], [10001, 9083], [8872, 9577], [8554, 9577]], [[8177, 9577], [7859, 9577]]]},
+          "Wolves - Red Buff": {"walk": 5021, "route": [[10985, 8356], [10869, 8850], [9914, 9112], [8235, 10420], [7569, 11030], [7106, 10914]], "hop": [313, 4115], "hop_route": [[[10985, 8356], [10725, 8531]], [[10406, 8763], [8380, 10275], [7627, 11001], [7106, 10914]]]},
+          "Wolves - Krugs": {"walk": 6752, "route": [[10985, 8356], [10869, 8850], [9914, 9112], [8177, 10478], [7106, 12425], [6875, 12513], [6759, 12484], [6441, 12193]], "hop": [5569, 205], "hop_route": [[[10985, 8356], [10869, 8850], [9914, 9112], [8235, 10420], [6846, 11757]], [[6585, 12048], [6441, 12193]]]},
+          "Raptors - Red Buff": {"walk": 1989, "route": [[7859, 9577], [7743, 10711], [7656, 10943], [7569, 11030], [7106, 10914]], "hop": [779, 364], "hop_route": [[[7859, 9577], [7512, 10275]], [[7280, 10594], [7106, 10914]]]},
+          "Raptors - Krugs": {"walk": 3780, "route": [[7859, 9577], [7743, 10711], [7164, 12367], [7019, 12484], [6846, 12513], [6441, 12193]], "hop": [2537, 205], "hop_route": [[[7859, 9577], [7685, 10885], [6846, 11757]], [[6585, 12048], [6441, 12193]]]},
+          "Red Buff - Krugs": {"walk": 2355, "route": [[7106, 10914], [7222, 11989], [7164, 12367], [7019, 12484], [6846, 12513], [6441, 12193]], "hop": [923, 130], "hop_route": [[[7106, 10914], [6730, 11757]], [[6498, 12077], [6441, 12193]]]}
+        }
+      }
+    }
+  },
+  "real_clears": [
+    {"time": 160.0, "site": "Skill-Capped", "patch": "26.24", "what": "the fastest route", "source": "guide_skillcapped", "quote": "World's fastest route 2:40", "note": "The page does not say how this time was measured."},
+    {"time": 191.0, "site": "Skill-Capped", "patch": "26.22", "what": "the average clear", "source": "guide_skillcapped", "quote": "Average 3:11", "note": "We saw this number only in a search engine's copy of the page. The page for patch 26.24 no longer shows it."}
+  ],
+  "guide_check": {"source": "guide_skillcapped", "what": "Health of the big raptor after two early boxes", "value": 600, "quote": "the boxes will get the Big Raptor down to around 600 HP", "opening": {"first": "Red Buff", "second": "Raptors", "early": [1, 2], "smite": "Raptors"}, "note": "The page describes this opening only. It does not name the camps after it."}
+}

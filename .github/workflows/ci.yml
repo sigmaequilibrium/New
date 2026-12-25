@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run the tests
+        run: python -m unittest
+      - name: Make a quick report
+        run: python shaco_clear_optimizer.py --quick --out "$RUNNER_TEMP/quick"
+      - name: Make the full report and compare it with the one in artifacts
+        run: |
+          python shaco_clear_optimizer.py --out "$RUNNER_TEMP/full"
+          diff -r artifacts "$RUNNER_TEMP/full"

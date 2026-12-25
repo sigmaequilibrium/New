@@ -1,0 +1,76 @@
+<svg class="chart" xmlns="http://www.w3.org/2000/svg" width="700" height="412" viewBox="0 0 700 412" role="img" aria-label="Best time found with the same number of clears. Mean of 12 runs. After 200 clears: Model-guided search 2:34.8, Local search 2:38.6, Random search 2:49.2.">
+<style>
+.chart text{font-family:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;font-size:13px;fill:#221a21}
+.chart .soft{fill:#625762}.chart .strong{font-weight:600}.chart .on{fill:#ffffff;font-weight:600}
+.chart .value{paint-order:stroke;stroke:#ffffff;stroke-width:4px;stroke-linejoin:round}
+.chart .place{paint-order:stroke;stroke:#e4ece2;stroke-width:3px;stroke-linejoin:round}
+.chart .back{fill:#ffffff}.chart .band{fill:#f1edf1}.chart .ground{fill:#e4ece2}.chart .base{fill:#f8faf7}
+.chart .road{stroke:#f8faf7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.chart .water{stroke:#c9dfeb;fill:none}.chart .grid{stroke:#e3dee3}.chart .axis{stroke:#a79da6}
+.chart .guide{stroke:#625762;stroke-width:1.5;stroke-dasharray:6 4;fill:none}.chart .lead{stroke:#a79da6;fill:none}
+.chart .way{stroke:#c01f4a;stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.chart .blink{stroke:#c01f4a;stroke-width:2.5;fill:none;stroke-dasharray:1 5;stroke-linecap:round}
+.chart .halo{stroke:#e4ece2;stroke-width:7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.chart .curve{stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.chart .ours{fill:#c01f4a}.chart .second{fill:#2a6fdb}.chart .third{fill:#b7791f}.chart .neutral{fill:#221a21}
+.chart .health{fill:#1f8a4c}.chart .mana{fill:#2a6fdb}.chart .camp{fill:#625762}.chart .on-camp{fill:#ffffff;font-weight:600}
+.chart .l-ours{stroke:#c01f4a}.chart .l-second{stroke:#2a6fdb}.chart .l-third{stroke:#b7791f}
+.chart .l-health{stroke:#1f8a4c}.chart .l-mana{stroke:#2a6fdb}.chart .wash{opacity:.12}.chart .dot{opacity:.75}
+.chart .ring{stroke:#ffffff;stroke-width:2}
+@media (prefers-color-scheme:dark){
+.chart text{font-family:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;font-size:13px;fill:#f0ebef}
+.chart .soft{fill:#b3a8b0}.chart .strong{font-weight:600}.chart .on{fill:#1e191d;font-weight:600}
+.chart .value{paint-order:stroke;stroke:#1e191d;stroke-width:4px;stroke-linejoin:round}
+.chart .place{paint-order:stroke;stroke:#1f2b24;stroke-width:3px;stroke-linejoin:round}
+.chart .back{fill:#1e191d}.chart .band{fill:#2a2328}.chart .ground{fill:#1f2b24}.chart .base{fill:#2d3a32}
+.chart .road{stroke:#2d3a32;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.chart .water{stroke:#1f3947;fill:none}.chart .grid{stroke:#383037}.chart .axis{stroke:#6d626a}
+.chart .guide{stroke:#b3a8b0;stroke-width:1.5;stroke-dasharray:6 4;fill:none}.chart .lead{stroke:#6d626a;fill:none}
+.chart .way{stroke:#e8557a;stroke-width:2.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.chart .blink{stroke:#e8557a;stroke-width:2.5;fill:none;stroke-dasharray:1 5;stroke-linecap:round}
+.chart .halo{stroke:#1f2b24;stroke-width:7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.chart .curve{stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.chart .ours{fill:#e8557a}.chart .second{fill:#4f8ff0}.chart .third{fill:#c88a22}.chart .neutral{fill:#f0ebef}
+.chart .health{fill:#3fae6d}.chart .mana{fill:#4f8ff0}.chart .camp{fill:#b3a8b0}.chart .on-camp{fill:#1e191d;font-weight:600}
+.chart .l-ours{stroke:#e8557a}.chart .l-second{stroke:#4f8ff0}.chart .l-third{stroke:#c88a22}
+.chart .l-health{stroke:#3fae6d}.chart .l-mana{stroke:#4f8ff0}.chart .wash{opacity:.12}.chart .dot{opacity:.75}
+.chart .ring{stroke:#1e191d;stroke-width:2}
+}
+</style>
+<rect width="700" height="412" class="back"/>
+<text x="12" y="16" class="strong">Best time so far, mean of 12 runs</text>
+<line x1="12" y1="32" x2="34" y2="32" class="curve l-ours"/>
+<text x="42" y="36.5">Model-guided search: 2:34.8</text>
+<line x1="12" y1="52" x2="34" y2="52" class="curve l-second"/>
+<text x="42" y="56.5">Local search: 2:38.6</text>
+<line x1="12" y1="72" x2="34" y2="72" class="curve l-third"/>
+<text x="42" y="76.5">Random search: 2:49.2</text>
+<line x1="62" y1="360" x2="626" y2="360" class="axis"/>
+<text x="54" y="364.5" class="soft" text-anchor="end">2:30</text>
+<line x1="62" y1="292.5" x2="626" y2="292.5" class="grid"/>
+<text x="54" y="297" class="soft" text-anchor="end">2:40</text>
+<line x1="62" y1="225" x2="626" y2="225" class="grid"/>
+<text x="54" y="229.5" class="soft" text-anchor="end">2:50</text>
+<line x1="62" y1="157.5" x2="626" y2="157.5" class="grid"/>
+<text x="54" y="162" class="soft" text-anchor="end">3:00</text>
+<line x1="62" y1="90" x2="626" y2="90" class="grid"/>
+<text x="54" y="94.5" class="soft" text-anchor="end">3:10</text>
+<line x1="156" y1="360" x2="156" y2="365" class="axis"/>
+<text x="156" y="379" class="soft" text-anchor="middle">50</text>
+<line x1="312.7" y1="360" x2="312.7" y2="365" class="axis"/>
+<text x="312.7" y="379" class="soft" text-anchor="middle">100</text>
+<line x1="469.3" y1="360" x2="469.3" y2="365" class="axis"/>
+<text x="469.3" y="379" class="soft" text-anchor="middle">150</text>
+<line x1="626" y1="360" x2="626" y2="365" class="axis"/>
+<text x="626" y="379" class="soft" text-anchor="middle">200</text>
+<text x="344" y="401" class="soft" text-anchor="middle">Simulated clears</text>
+<path d="M62 142.8L65.1 155.7L68.3 159L74.5 159L77.7 160.9L80.8 160.9L83.9 161.7L90.2 161.7L93.3 162.6L96.5 165.5L105.9 165.5L109 170.5L112.1 174.8L134.1 174.8L137.2 176.4L140.3 176.4L143.5 180.1L149.7 180.1L152.9 185.7L156 189.9L162.3 189.9L165.4 192.3L171.7 192.3L174.8 193L177.9 193.9L215.5 193.9L218.7 194.5L237.5 194.5L240.6 201.1L243.7 202.1L303.3 202.1L306.4 202.6L325.2 202.6L328.3 204.1L344 204.1L347.1 205.1L350.3 205.1L353.4 211L356.5 215.4L369.1 215.4L372.2 216.3L428.6 216.3L431.7 221.7L475.6 221.7L478.7 228.4L500.7 228.4L503.8 230.4L513.2 230.4L516.3 230.4L626 230.4" class="curve l-third"/>
+<circle cx="626" cy="230.4" r="4" class="third ring"><title>Random search: 2:49.2</title></circle>
+<path d="M62 157.1L65.1 162.7L68.3 166.1L71.4 172.4L74.5 175L77.7 176.7L80.8 177.5L83.9 180.8L90.2 180.8L93.3 199.5L96.5 207.9L99.6 207.9L102.7 208.6L105.9 208.7L109 211.8L112.1 214.3L115.3 217.4L118.4 221.7L121.5 221.7L124.7 226.8L127.8 227.1L137.2 227.1L140.3 227.2L143.5 227.3L146.6 230L149.7 230.8L152.9 232.1L156 236.7L159.1 237.7L162.3 239.1L165.4 239.1L168.5 239.7L171.7 239.7L174.8 242.1L177.9 250.1L184.2 250.1L187.3 252L196.7 252L199.9 252.8L206.1 252.8L209.3 253.7L212.4 255.6L215.5 255.6L218.7 256.4L221.8 256.4L224.9 261L234.3 261L237.5 261.7L243.7 261.7L246.9 265.6L278.2 265.6L281.3 266.3L306.4 266.3L309.5 270.4L312.7 270.9L315.8 272.3L325.2 272.3L328.3 272.9L331.5 276.8L350.3 276.8L353.4 277.7L356.5 277.7L359.7 278.2L378.5 278.2L381.6 280.2L387.9 280.2L391 280.2L394.1 281.1L400.4 281.1L403.5 281.7L419.2 281.7L422.3 282.7L425.5 282.7L428.6 283.4L431.7 283.9L434.9 286.1L441.1 286.1L444.3 288L447.4 288.6L450.5 289.1L466.2 289.1L469.3 291.1L472.5 291.1L475.6 294.2L485 294.2L488.1 295.4L491.3 296.3L503.8 296.3L506.9 296.6L528.9 296.6L532 297.4L535.1 297.4L538.3 297.6L594.7 297.6L597.8 297.7L607.2 297.7L610.3 298L613.5 298L616.6 301.8L626 301.8" class="curve l-second"/>
+<circle cx="626" cy="301.8" r="4" class="second ring"><title>Local search: 2:38.6</title></circle>
+<path d="M62 142.8L65.1 155.7L68.3 159L74.5 159L77.7 160.9L80.8 160.9L83.9 161.7L90.2 161.7L93.3 162.6L96.5 169.7L99.6 188.3L102.7 193.3L105.9 204.1L109 208.3L112.1 208.3L115.3 208.4L121.5 208.4L124.7 210.9L134.1 210.9L137.2 216.9L140.3 221.6L146.6 221.6L149.7 226.3L152.9 227.3L156 227.8L168.5 227.8L171.7 229.4L184.2 229.4L187.3 234.9L190.5 243.7L193.6 251.2L196.7 251.3L199.9 251.3L203 251.5L206.1 251.5L209.3 255.9L212.4 256.4L215.5 256.8L240.6 256.8L243.7 257.9L246.9 259.3L253.1 259.3L256.3 261.8L268.8 261.8L271.9 263.3L275.1 263.3L278.2 271L281.3 274L284.5 274.1L287.6 277.4L290.7 281.6L300.1 281.6L303.3 282.5L306.4 283.1L309.5 283.2L312.7 284.1L315.8 286L322.1 286L325.2 286.8L334.6 286.8L337.7 288.9L340.9 291.7L365.9 291.7L369.1 295.8L372.2 299.8L375.3 299.8L378.5 302.5L381.6 305.8L384.7 305.8L387.9 306L391 308.2L394.1 308.2L397.3 308.4L400.4 310.1L416.1 310.1L419.2 312.7L456.8 312.7L459.9 315.7L463.1 317.3L466.2 319.4L469.3 320.4L472.5 321.7L475.6 322.1L478.7 322.2L516.3 322.2L519.5 322.7L525.7 322.7L528.9 323.4L550.8 323.4L553.9 324.6L557.1 324.8L563.3 324.8L566.5 326.9L569.6 326.9L572.7 327.3L626 327.3" class="curve l-ours"/>
+<circle cx="626" cy="327.3" r="4" class="ours ring"><title>Model-guided search: 2:34.8</title></circle>
+<text x="642" y="234.9">2:49.2</text>
+<text x="642" y="306.3">2:38.6</text>
+<text x="642" y="331.8">2:34.8</text>
+</svg>
